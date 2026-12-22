@@ -1500,3 +1500,10 @@ body::before {
 }
 body:has(.nav-bar.is-scrolled)::before { opacity: 1; }
 @media (max-width: 1080px) { body::before { height: 92px; } }
+
+/* ━━ 휴대폰·태블릿 사진 배경 (2026-12-22): 글자가 화면 폭 전체에 깔리므로
+   왼쪽만 어둡게 하던 덮개를 고르게 바꿔, 사진 밝은 곳 위 글자도 읽히게 ━━ */
+@media (max-width: 960px) {
+  .scene--photo::after, .scene--photo.is-dim::after { background: linear-gradient(180deg, rgba(11,13,20,.66) 0%, rgba(11,13,20,.58) 50%, rgba(11,13,20,.68) 100%); }
+  .hs-slide::after { background: linear-gradient(180deg, rgba(11,13,20,.70) 0%, rgba(11,13,20,.62) 45%, rgba(11,13,20,.70) 100%); }
+}

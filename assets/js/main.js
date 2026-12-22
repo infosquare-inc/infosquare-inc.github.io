@@ -146,10 +146,11 @@
     }), { rootMargin: '-50% 0px -50% 0px' });
     scenes.forEach(s => now.observe(s));
 
-    // 장면이 35% 보이면 등장
+    // 장면이 35% 보이거나, 화면의 30% 이상을 채우면 등장
+    // (휴대폰에서는 장면이 화면보다 훨씬 길어 35%가 한 번에 안 보일 수 있으므로 두 번째 조건이 필요)
     const rv = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.closest('.scene, .hero').classList.add('is-in'); rv.unobserve(e.target); }
-    }), { threshold: .35 });
+      if (e.isIntersecting && (e.intersectionRatio >= .35 || e.intersectionRect.height >= innerHeight * .3)) { e.target.closest('.scene, .hero').classList.add('is-in'); rv.unobserve(e.target); }
+    }), { threshold: [0, .02, .05, .1, .15, .2, .25, .3, .35] });
     // 한 장면 안에 여러 칸이 있는 장면(.scene--pin)은 화면에 붙는 .pin을 기준으로 등장
     scenes.forEach(s => rv.observe(s.querySelector('.pin') || s));
 
@@ -261,7 +262,7 @@
         btns.forEach((b, i) => b.setAttribute('aria-current', i === k ? 'true' : 'false'));
         if (count) count.textContent = String(k + 1).padStart(2, '0');
         const row = btns[k] && btns[k].parentElement;
-        if (row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: btns[k].offsetLeft - 8, behavior: 'smooth' });
+        if (row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: Math.max(0, btns[k].getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft - 8), behavior: 'smooth' });
       };
       btns.forEach((b, i) => b.addEventListener('click', () => {
         if (desk.matches) goTo(sec.offsetTop + i * innerHeight);
