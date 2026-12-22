@@ -1490,3 +1490,13 @@ html:not(.fp-on) .hs-slide { scroll-snap-align: start; scroll-snap-stop: always;
 .journey.is-calm li.is-on::after { animation: none; width: 100%; }
 .journey.is-calm li > * { transition: none; }
 .journey.is-calm li.is-on > * { transform: none; }
+
+/* ━━ 상단 가림막: 떠 있는 메뉴 바 위·옆 틈으로 본문 글자가 비치지 않게 (2026-12-22) ━━
+   스크롤해서 메뉴 바가 위에 붙으면, 화면 맨 위에 짙은 띠가 아래로 옅어지며 깔림 */
+body::before {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; z-index: 99; height: 104px;
+  pointer-events: none; opacity: 0; transition: opacity .3s var(--ease);
+  background: linear-gradient(180deg, rgba(10, 12, 17, 1) 0%, rgba(10, 12, 17, 1) 16%, rgba(10, 12, 17, .9) 40%, rgba(10, 12, 17, .55) 70%, rgba(10, 12, 17, 0) 100%);
+}
+body:has(.nav-bar.is-scrolled)::before { opacity: 1; }
+@media (max-width: 1080px) { body::before { height: 92px; } }
